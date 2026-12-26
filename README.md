@@ -6,9 +6,21 @@ Keep your MacBook running with the lid closed. LidKeep lives in the menu bar.
 
 Requires an Apple silicon Mac with macOS 13 or later. Changing the sleep setting requires administrator approval.
 
-**This app is ad-hoc signed. It has no Developer ID signature or Apple notarization.** macOS may block the first launch. [Check your download](#check-your-download) before opening it.
+**This app is ad-hoc signed. It has no Developer ID signature or Apple notarization.** macOS may block the first launch.
 
-## Install
+## Install from Terminal
+
+For a first install, copy this one line into Terminal and press Return. It runs the [installer for v1.0.0](https://github.com/nbatada/lidkeep/blob/d30eede83f44c737abf5cf9efe91efdeeebd3b98/install.sh). Review it before running if you’re unsure.
+
+```bash
+curl -qfsSL --proto '=https' https://raw.githubusercontent.com/nbatada/lidkeep/d30eede83f44c737abf5cf9efe91efdeeebd3b98/install.sh | /bin/bash
+```
+
+The installer checks the ZIP’s SHA-256 checksum and the app’s ad-hoc signature, installs LidKeep in `~/Applications` and opens it. It leaves an existing installation or running copy alone. Look for **💤 SLEEP** or **🟢 AWAKE** in the menu bar.
+
+## Install with Finder
+
+[Check your download](#check-your-download) before opening it.
 
 1. Double-click **LidKeep-v1.0.0-macOS.dmg** in Downloads.
 2. Drag **LidKeep** onto the **Applications** shortcut in the window.
@@ -16,15 +28,9 @@ Requires an Apple silicon Mac with macOS 13 or later. Changing the sleep setting
 
 **Using the ZIP?** Double-click the ZIP, then drag **LidKeep** to **Applications**. Open it as in step 3.
 
-You can also launch the installed app from Terminal with one command.
-
-```bash
-open /Applications/LidKeep.app
-```
-
 ## If macOS blocks the first launch
 
-If macOS says it can’t verify the developer, proceed only if the download passed the check below and you trust the source.
+If macOS says it can’t verify the developer, continue only if you trust the source and the checksum passed. The Terminal installer checks it automatically.
 
 1. After trying to open LidKeep, go to **System Settings → Privacy & Security**.
 2. Scroll down to **Security** and choose **Open Anyway** for LidKeep.
