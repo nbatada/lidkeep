@@ -4,8 +4,8 @@ set -euo pipefail
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 
 main() {
-  local version=1.0.0
-  local digest=a95210a1fd63f9cb1298a2349cd30c61a2b6c38d032b88add6ed529a8c24b906
+  local version=1.2.0
+  local digest=db157b63ec8ec0ce8a2d5ff5507eb75e69f00d31a0c1bbc23fb70b7003647794
   local apps="${HOME:?}/Applications" existing
   local url="https://github.com/nbatada/lidkeep/releases/download/v$version/LidKeep-v$version-macOS.zip"
 
@@ -39,6 +39,12 @@ main() {
   fi
   ditto -x -k "$work/app.zip" "$work"
   codesign --verify --deep --strict "$work/LidKeep.app"
+  plist="$work/LidKeep.app/Contents/Info.plist"
+  [[ "$(plutil -extract CFBundleIdentifier raw "$plist")" == io.github.lidkeep.LidKeep &&
+     "$(plutil -extract CFBundleShortVersionString raw "$plist")" == "$version" ]] || {
+    echo "Unexpected app or version. LidKeep was not installed." >&2
+    exit 1
+  }
   mv -n "$work/LidKeep.app" "$apps/"
   [[ ! -e "$work/LidKeep.app" ]] || { echo "Destination already exists." >&2; exit 1; }
   echo "Installed in $apps. Look for SLEEP or AWAKE in the menu bar."
